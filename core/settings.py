@@ -25,13 +25,17 @@ FRONTEND_URL = env('FRONTEND_URL', default='http://localhost:3000')
 
 # Quick-start development settings - unsuitable for production
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = env('SECRET_KEY', default='django-insecure-_ne$d927q6*r7c7^mv5t*+i283@(ktk-#&q6ucvbcove8hkd_4')
+SECRET_KEY = env('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env('DEBUG')
 
-# CAMBIO 2: Permitimos todos los hosts en desarrollo local para posibilitar conexiones desde dispositivos móviles en la red local
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['127.0.0.1', 'localhost', '*'])
+# Hosts permitidos: por defecto solo localhost para desarrollo.
+# En producción, configurar ALLOWED_HOSTS con los dominios autorizados.
+ALLOWED_HOSTS = env.list(
+    'ALLOWED_HOSTS',
+    default=['127.0.0.1', 'localhost']
+)
 
 # Configuración de negocio
 from decimal import Decimal
