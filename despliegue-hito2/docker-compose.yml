@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: alexander99999/tienda-backend:2.0
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - red_web
+
+  frontend:
+    image: alexander99999/tienda-frontend:2.0
+    restart: unless-stopped
+    ports:
+      - "80:3000"
+    networks:
+      - red_web
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  red_web:
