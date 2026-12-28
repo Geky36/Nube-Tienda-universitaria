@@ -9,13 +9,28 @@ services:
   frontend:
     image: alexander99999/tienda-frontend:2.0
     restart: unless-stopped
-    ports:
-      - "80:3000"
     networks:
       - red_web
     depends_on:
       backend:
         condition: service_healthy
 
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_datos:/data
+    networks:
+      - red_web
+    depends_on:
+      - frontend
+
 networks:
   red_web:
+
+volumes:
+  caddy_datos:
