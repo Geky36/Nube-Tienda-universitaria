@@ -34,3 +34,11 @@ app-movil/
 .idea/
 .gemini/
 .obsidian/
+# Datos locales y archivos generados
+db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+
+# Archivos auxiliares del entorno
+.smart-env/
